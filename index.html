@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTools Gujarat - Free Online Tools</title>
+<meta name="description" content="Free online calculators, QR code generator, image compressor and useful business tools.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fc;color:#17213b}
+header{background:#172554;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#38bdf8}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:#2563eb;color:white;font-weight:bold}
+.hero{text-align:center;padding:55px 15px 35px;background:linear-gradient(135deg,#172554,#2563eb);color:white}
+.hero h1{font-size:36px;margin:0 0 12px}
+.hero p{color:#dbeafe}
+.search{width:min(90%,480px);padding:15px;border:0;border-radius:10px;font-size:16px;margin-top:15px}
+.container{max-width:1100px;margin:auto;padding:30px 18px}
+.section-title{margin:20px 0;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 14px #0000000c;border:1px solid #e8edf6;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#2563eb}
+.card .emoji{font-size:30px}
+.card h3{margin:12px 0 7px}
+.card p{color:#64748b;font-size:14px;line-height:1.5}
+.panel{background:white;padding:25px;border-radius:15px;margin-top:25px;box-shadow:0 3px 15px #0000000d}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+label{font-weight:bold;font-size:14px}
+.result{padding:15px;background:#eff6ff;border-radius:9px;margin-top:15px;color:#1d4ed8;font-weight:bold;overflow-wrap:anywhere}
+.hidden{display:none}
+footer{text-align:center;padding:30px;background:#172554;color:white;margin-top:40px}
+a{color:#93c5fd}
+#qr{max-width:200px;margin:15px auto;display:block}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SmartTools <span>Gujarat</span></div>
+<button onclick="scrollToTools()">Explore Tools</button>
+</header>
+
+<section class="hero">
+<h1>All Tools. One Website.</h1>
+<p>તમારા રોજિંદા કામ માટે મફત Online Tools</p>
+<input class="search" id="search" placeholder="Search tools..." oninput="filterTools()">
+</section>
+
+<main class="container" id="tools">
+<h2 class="section-title">Our Free Tools</h2>
+<div class="grid" id="toolGrid">
+
+<div class="card" data-name="age calculator" onclick="openTool('age')">
+<div class="emoji">🎂</div><h3>Age Calculator</h3><p>તમારી ઉંમર જાણો.</p>
+</div>
+
+<div class="card" data-name="gst calculator" onclick="openTool('gst')">
+<div class="emoji">🧾</div><h3>GST Calculator</h3><p>GST અને કુલ કિંમત ગણો.</p>
+</div>
+
+<div class="card" data-name="percentage calculator" onclick="openTool('percent')">
+<div class="emoji">📊</div><h3>Percentage Calculator</h3><p>ટકાવારી સરળતાથી ગણો.</p>
+</div>
+
+<div class="card" data-name="emi calculator" onclick="openTool('emi')">
+<div class="emoji">🏦</div><h3>EMI Calculator</h3><p>લોનની માસિક EMI જાણો.</p>
+</div>
+
+<div class="card" data-name="qr code generator" onclick="openTool('qr')">
+<div class="emoji">📱</div><h3>QR Generator</h3><p>તમારો QR Code બનાવો.</p>
+</div>
+
+<div class="card" data-name="word counter" onclick="openTool('words')">
+<div class="emoji">📝</div><h3>Word Counter</h3><p>શબ્દો અને અક્ષરો ગણો.</p>
+</div>
+
+<div class="card" data-name="image compressor" onclick="openTool('image')">
+<div class="emoji">🖼️</div><h3>Image Compressor</h3><p>ફોટાનું Size ઓછું કરો.</p>
+</div>
+
+</div>
+
+<section class="panel hidden" id="workspace">
+<button onclick="closeTool()">← Back to Tools</button>
+<h2 id="toolTitle">Tool</h2>
+<div id="toolContent"></div>
+</section>
+</main>
+
+<footer>
+<h3>SmartTools Gujarat</h3>
+<p>Free Online Tools for Everyone</p>
+<p>© 2026 SmartTools Gujarat</p>
+</footer>
+
+<script>
+const workspace=document.getElementById('workspace');
+const content=document.getElementById('toolContent');
+const title=document.getElementById('toolTitle');
+
+function scrollToTools(){
+ document.getElementById('tools').scrollIntoView({behavior:'smooth'});
+}
+
+function filterTools(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.card').forEach(card=>{
+ card.style.display=card.dataset.name.includes(q)?'block':'none';
+ });
+}
+
+function openTool(type){
+ workspace.classList.remove('hidden');
+ workspace.scrollIntoView({behavior:'smooth'});
+ content.innerHTML='';
+ const tools={
+ age:['Age Calculator',`
+ <label>Date of Birth</label>
+ <input type="date" id="dob">
+ <button onclick="calcAge()">Calculate Age</button>
+ <div id="result"></div>`],
+
+ gst:['GST Calculator',`
+ <label>Amount (₹)</label><input type="number" id="amount" placeholder="Enter amount">
+ <label>GST Rate</label>
+ <select id="rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select>
+ <button onclick="calcGST()">Calculate GST</button><div id="result"></div>`],
+
+ percent:['Percentage Calculator',`
+ <label>Obtained Marks</label><input type="number" id="obtained">
+ <label>Total Marks</label><input type="number" id="total">
+ <button onclick="calcPercent()">Calculate</button><div id="result"></div>`],
+
+ emi:['EMI Calculator',`
+ <label>Loan Amount (₹)</label><input type="number" id="principal">
+ <label>Annual Interest Rate (%)</label><input type="number" id="interest" step="0.1">
+ <label>Duration (Years)</label><input type="number" id="years">
+ <button onclick="calcEMI()">Calculate EMI</button><div id="result"></div>`],
+
+ qr:['QR Code Generator',`
+ <label>Enter Text or Website URL</label>
+ <input id="qrtext" placeholder="https://example.com">
+ <button onclick="makeQR()">Generate QR</button>
+ <div id="result"></div>`],
+
+ words:['Word Counter',`
+ <label>Enter Your Text</label>
+ <textarea id="textinput" rows="7" style="width:100%;padding:12px" oninput="countWords()"></textarea>
+ <div id="result" class="result">Words: 0 | Characters: 0</div>`],
+
+ image:['Image Compressor',`
+ <label>Select Image</label>
+ <input type="file" id="imagefile" accept="image/*">
+ <label>Image Quality (0.1 - 1)</label>
+ <input type="number" id="quality" value="0.7" min="0.1" max="1" step="0.1">
+ <button onclick="compressImage()">Compress Image</button>
+ <div id="result"></div>`]
+ };
+ title.textContent=tools[type][0];
+ content.innerHTML=tools[type][1];
+}
+
+function closeTool(){
+ workspace.classList.add('hidden');
+ scrollToTools();
+}
+
+function showResult(html){
+ document.getElementById('result').innerHTML=html;
+}
+
+function calcAge(){
+ const dob=new Date(document.getElementById('dob').value);
+ const now=new Date();
+ if(!document.getElementById('dob').value||dob>now){
+ alert('Valid date of birth પસંદ કરો');return;
+ }
+ let years=now.getFullYear()-dob.getFullYear();
+ let months=now.getMonth()-dob.getMonth();
+ let days=now.getDate()-dob.getDate();
+ if(days<0){months--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+ if(months<0){years--;months+=12}
+ showResult(`Your Age: ${years} Years, ${months} Months, ${days} Days`);
+}
+
+function calcGST(){
+ const a=Number(document.getElementById('amount').value);
+ const r=Number(document.getElementById('rate').value);
+ if(a<=0){alert('Enter valid amount');return}
+ const gst=a*r/100;
+ showResult(`GST: ₹${gst.toFixed(2)}<br>Total Amount: ₹${(a+gst).toFixed(2)}`);
+}
+
+function calcPercent(){
+ const a=Number(document.getElementById('obtained').value);
+ const b=Number(document.getElementById('total').value);
+ if(b<=0){alert('Enter valid total marks');return}
+ showResult(`Percentage: ${(a/b*100).toFixed(2)}%`);
+}
+
+function calcEMI(){
+ const p=Number(document.getElementById('principal').value);
+ const r=Number(document.getElementById('interest').value)/1200;
+ const n=Number(document.getElementById('years').value)*12;
+ if(p<=0||n<=0||r<0){alert('Enter valid loan details');return}
+ const emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ showResult(`Monthly EMI: ₹${emi.toFixed(2)}<br>Total Payment: ₹${(emi*n).toFixed(2)}<br>Total Interest: ₹${(emi*n-p).toFixed(2)}`);
+}
+
+function makeQR(){
+ const val=document.getElementById('qrtext').value.trim();
+ if(!val){alert('Enter text or URL');return}
+ const url='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(val);
+ showResult(`<img id="qr" src="${url}" alt="QR Code"><a href="${url}" download="smarttools-qr.png">Open / Download QR Image</a>`);
+}
+
+function countWords(){
+ const val=document.getElementById('textinput').value.trim();
+ const words=val?val.split(/\s+/).length:0;
+ showResult(`Words: ${words} | Characters: ${document.getElementById('textinput').value.length}`);
+}
+
+function compressImage(){
+ const file=document.getElementById('imagefile').files[0];
+ const quality=Number(document.getElementById('quality').value);
+ if(!file||quality<0.1||quality>1){alert('Choose image and quality between 0.1 and 1');return}
+ const reader=new FileReader();
+ reader.onload=e=>{
+ const img=new Image();
+ img.onload=()=>{
+ const canvas=document.createElement('canvas');
+ canvas.width=img.width;canvas.height=img.height;
+ canvas.getContext('2d').drawImage(img,0,0);
+ canvas.toBlob(blob=>{
+ if(!blob){alert('Compression failed');return}
+ const url=URL.createObjectURL(blob);
+ showResult(`Original: ${(file.size/1024).toFixed(1)} KB<br>Compressed: ${(blob.size/1024).toFixed(1)} KB<br><a href="${url}" download="compressed-image.jpg">Download Compressed Image</a>`);
+ },'image/jpeg',quality);
+ };
+ img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
